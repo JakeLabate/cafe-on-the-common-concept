@@ -147,7 +147,7 @@ img,svg{display:block;max-width:100%}
 .key li::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.45em;background:var(--c,#e6cfae);vertical-align:-.05em;border-radius:2px}
 .drinks{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
 .drinks li{display:flex}
-.drinks button{flex:1;text-align:left;background:none;color:var(--white);border:2px solid #575c64;border-radius:3px;padding:.75rem .95rem;font:400 1.0625rem/1.35 var(--text);cursor:pointer}
+.drinks button{flex:1;text-align:left;background:none;color:var(--white);border:2px solid #7d838d;border-radius:3px;padding:.75rem .95rem;font:400 1.0625rem/1.35 var(--text);cursor:pointer}
 .drinks b{display:block;font:400 1.55rem/1.15 var(--hand)}
 .drinks button:hover{border-color:var(--gold)}
 .drinks button[aria-pressed=true]{border-color:var(--gold);background:var(--gold);color:var(--slate)}
