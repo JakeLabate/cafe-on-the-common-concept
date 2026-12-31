@@ -48,9 +48,9 @@ img,svg{display:block;max-width:100%}
 
 /* The front window, as photographed */
 .front{background:var(--trim)}
-.front img{width:100%;height:clamp(400px,74vh,820px);object-fit:cover;object-position:50% 36%;border-bottom:clamp(8px,1vw,14px) solid var(--trim-hi);box-shadow:0 2px 0 var(--trim-lo)}
+.front img{width:100%;height:clamp(360px,60vh,820px);object-fit:cover;object-position:50% 33%;border-bottom:clamp(8px,1vw,14px) solid var(--trim-hi);box-shadow:0 2px 0 var(--trim-lo)}
 .sill{display:grid;grid-template-columns:7fr 5fr;gap:1.5rem clamp(2rem,6vw,6rem);align-items:center;padding:clamp(1.6rem,3vw,2.8rem) var(--pad) .8rem}
-.sill h1{font-size:clamp(2.4rem,5.2vw,5.2rem);line-height:.95;letter-spacing:-.01em}
+.sill h1{font-size:clamp(2.4rem,4.7vw,5rem);line-height:.95;letter-spacing:-.01em}
 .under{padding:0 var(--pad) 1rem}
 
 /* Photos sit in rows of equal height, uncropped */
@@ -77,7 +77,7 @@ figcaption{margin-top:.55rem}
 .rooms{background:repeating-linear-gradient(90deg,var(--wall) 0 46px,var(--groove) 46px 48px);padding:clamp(2.8rem,6vw,5.4rem) var(--pad)}
 .rooms img,.wide img{border:clamp(6px,.8vw,12px) solid var(--slate)}
 .rooms figcaption,.wide figcaption{background:var(--wall);width:fit-content;padding:.1rem .5rem .2rem 0}
-.wide{margin:0 0 2.2rem}
+.wide{margin:0 0 2.2rem;max-width:1300px}
 
 .reviews{background:var(--gold);color:var(--slate);padding:clamp(2.8rem,6vw,5.4rem) var(--pad)}
 .scores{display:grid;grid-template-columns:auto minmax(0,24rem) auto;gap:1.4rem clamp(1.6rem,4vw,4rem);align-items:center;justify-content:start;margin:1.6rem 0 clamp(1.8rem,3.4vw,3rem)}
@@ -131,7 +131,7 @@ figcaption{margin-top:.55rem}
 .nt{color:var(--c);margin:-.3rem 0 1rem;font-size:1.35rem}
 .slate li+li{margin-top:1rem}
 .slate li>h3,.slate li>h4{font-weight:400;font-size:1.5rem;line-height:1.15}
-.slate .star>h3::before,.slate .star>h4::before{content:"\2605 ";color:var(--c)}
+.slate .star>h3::before,.slate .star>h4::before{content:"\2605\00a0";color:var(--c)}
 .pr{display:flex;flex-wrap:wrap;gap:0 1.1rem;color:var(--c);font-size:1.35rem}
 .pr span{white-space:nowrap}
 .pr i{font-style:normal;color:#c9c8c3;font-size:1.15rem}
