@@ -96,7 +96,7 @@ def page(path, title, desc, body, schema="", base="", cls=""):
 <p>677 Main St, Waltham, MA 02451<br><a href="tel:{TEL}">781-647-2456</a><br>7 AM to 4 PM, every day</p>
 </div>
 <ul><li><a href="{base}menu/">Menu</a></li><li><a href="{base}#visit">Hours and directions</a></li><li><a href="{INSTA}">Instagram</a></li></ul>
-<p class="fine">This is an unofficial concept made to show what the café's website could be. The café did not commission it and has not checked it. For anything that matters, call the café or see <a href="{OFFICIAL}">cafeonthecommonwaltham.com</a>. The counter photo belongs to the café. This site has no forms, cookies or trackers.</p>
+<p class="fine">This is an unofficial concept made to show what the café's website could be. The café did not commission it and has not checked it. For anything that matters, call the café or see <a href="{OFFICIAL}">cafeonthecommonwaltham.com</a>. The counter photo belongs to the café. This site has no sign-ups, cookies or trackers.</p>
 </footer>
 <script src="{base}assets/site.js?v={ver('assets/site.js')}" defer></script>
 </body>
@@ -108,7 +108,9 @@ def prices(sizes):
     return '<p class="pr">' + "".join(f'<span>{f"<i>{e(n)}</i> " if n else ""}{e(p)}</span>' for n, p in sizes) + "</p>"
 
 def item(i, h="h3"):
-    o = f'<li{" class=star" if i.get("star") else ""}><{h}>{e(i["name"])}</{h}>{prices(i["sizes"])}'
+    c = ("star " if i.get("star") else "") + ("one" if len(i["sizes"]) == 1 and not i["sizes"][0][0] else "")
+    o = f'<li class="{c.strip()}">' if c else "<li>"
+    o += f'<{h}>{e(i["name"])}</{h}>{prices(i["sizes"])}'
     if i.get("desc"): o += f'<p class="ds">{e(i["desc"])}</p>'
     if i.get("list"): o += "<dl>" + "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in i["list"]) + "</dl>"
     return o + "</li>"
@@ -183,7 +185,7 @@ def home():
 <path class="chalk" d="M52 34h202v138q0 68 -68 68h-66q-68 0 -68 -68zM254 74h22q44 0 44 42t-44 42h-24M30 270h246"/></svg>
 <ul class="key" data-key aria-live="polite"><li>A little foam</li><li>Steamed milk</li><li>Espresso</li></ul></div>
 <div><h2 id="h-learn">Let's learn about coffee</h2>
-<p>The café once chalked this lesson on the sign by the door. Pick a drink to see what goes in it.</p>
+<p>The café once chalked this lesson on its sandwich board. Pick a drink to see inside the cup.</p>
 <ul class="drinks">{opts}</ul></div>
 </section>
 
@@ -212,13 +214,13 @@ def home():
 <rect class="m-bg" width="640" height="560"/>
 <path class="m-green" d="M176 170h300v250H176z"/>
 <path class="m-walk" d="M176 170l300 250M176 420l210 -175M326 170v250"/>
-<g class="m-trees"><circle cx="214" cy="236" r="15"/><circle cx="248" cy="306" r="18"/><circle cx="210" cy="372" r="15"/><circle cx="290" cy="212" r="14"/><circle cx="374" cy="372" r="17"/><circle cx="438" cy="336" r="15"/><circle cx="290" cy="388" r="13"/><circle cx="414" cy="276" r="12"/></g>
+<g class="m-trees"><circle cx="214" cy="236" r="15"/><circle cx="236" cy="322" r="17"/><circle cx="210" cy="372" r="15"/><circle cx="290" cy="212" r="14"/><circle cx="374" cy="372" r="17"/><circle cx="438" cy="336" r="15"/><circle cx="290" cy="388" r="13"/><circle cx="414" cy="276" r="12"/></g>
 <path class="m-road" d="M0 140h640M146 0v560M506 140v420M146 450h494"/>
 <path class="m-rail" d="M0 522h640"/>
 <path class="m-bldg" d="M384 176h84v58h-84z"/><path class="m-stand" d="M326 280l15 9v16l-15 9l-15 -9v-16z"/>
 <path class="m-bldg" d="M250 470h120v22H250z"/>
-<g class="m-t"><text x="560" y="128">Main St</text><text x="136" y="330" transform="rotate(-90 136 330)">Moody St</text><text x="136" y="70" transform="rotate(-90 136 70)">Lexington St</text><text x="530" y="330" transform="rotate(-90 530 330)">Elm St</text><text x="560" y="476">Carter St</text></g>
-<g class="m-l"><text x="426" y="210">City Hall</text><text x="326" y="336">Bandstand</text><text x="232" y="280" class="m-c">The Common</text><text x="310" y="512">Waltham station</text></g>
+<g class="m-t"><text x="575" y="141">Main St</text><text x="146" y="320" transform="rotate(-90 146 320)">Moody St</text><text x="146" y="62" transform="rotate(-90 146 62)">Lexington St</text><text x="506" y="320" transform="rotate(-90 506 320)">Elm St</text><text x="580" y="451">Carter St</text></g>
+<g class="m-l"><text x="426" y="210">City Hall</text><text x="326" y="336">Bandstand</text><text x="250" y="270" class="m-c">The Common</text><text x="310" y="512">Waltham station</text></g>
 <g class="m-pin"><path d="M196 128l-14 -20h28z"/><rect x="162" y="40" width="236" height="68" rx="3"/><text x="280" y="70">Café on the Common</text><text x="280" y="94" class="sm">677 Main St</text></g>
 </svg><figcaption>Not to scale. North is up.</figcaption></figure>
 </section>
@@ -241,7 +243,7 @@ def menu():
         f'<fieldset><legend>{t}</legend>' + "".join(
             f'<label><input type="{ty}" name="{n}" value="{e(o.split(" (")[0])}"{" checked" if o in start else ""}><span>{e(o)}</span></label>' for o in os) + "</fieldset>"
         for n, t, ty, os in BUILD)
-    jump = "".join(f'<li><a href="#{s["id"]}">{e(s["title"].split(",")[0].replace(" and everything else", ""))}</a></li>' for s in MENU) + '<li><a href="#build">Build your own</a></li>'
+    jump = "".join(f'<li><a href="#{s["id"]}">{e(s["title"].split(",")[0].replace(" and everything else", "").replace("Soup", "Soup and salad"))}</a></li>' for s in MENU) + '<li><a href="#build">Build your own</a></li>'
     body = f"""<div class="mast small"><h1>Menu</h1><p>Open 7 AM to 4 PM, every day. Lunch from 11.</p></div>
 </header>
 <main id="main" class="menu">

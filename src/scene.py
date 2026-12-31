@@ -84,8 +84,8 @@ def scene():
     out += [monument(), bandstand(), lamp(700, 500, .95), lamp(925, 502, .95)]
     for t, x, y, s in big:
         out.append(f'<g class="tree big" transform="translate({x} {y}) scale({s})">{t}</g>')
-    out += ['<path class="dusk" d="M0 0h1600v620H0z"/>',
-            '<path class="walk" d="M0 560h1600v26H0z"/><path class="curb" d="M0 586h1600v7H0z"/><path class="road" d="M0 593h1600v27H0z"/>',
+    out += ['<path class="walk" d="M0 560h1600v26H0z"/><path class="curb" d="M0 586h1600v7H0z"/><path class="road" d="M0 593h1600v27H0z"/>',
+            '<path class="dusk" d="M0 0h1600v620H0z"/>',
             '<g class="night">' + "".join(f'<path d="M{174+i*41} 290h17v38h-17zM{174+i*41} 348h17v44h-17z"/>' for i in (0, 2, 3, 6))
             + '<circle cx="700" cy="398" r="10"/><circle cx="700" cy="398" r="60" fill="url(#halo)"/><circle cx="925" cy="400" r="10"/><circle cx="925" cy="400" r="60" fill="url(#halo)"/></g>',
             '</svg>']
