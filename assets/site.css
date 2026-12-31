@@ -36,7 +36,7 @@ img,svg{display:block;max-width:100%}
 .top nav li a:hover,.top nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--gold)}
 .top nav .call{border:2px solid var(--gold);color:var(--gold);padding:.35rem .9rem;border-radius:2px}
 .top nav .call:hover{background:var(--gold);color:var(--slate);text-decoration:none}
-.top .home{font-family:var(--sign);color:var(--gold);font-size:1.3rem;white-space:nowrap}
+.top .home{margin-left:-.5rem;font-family:var(--sign);color:var(--gold);font-size:1.3rem;white-space:nowrap}
 .top .home[aria-current]{visibility:hidden}
 .short{display:none}
 .mast{padding:0 var(--pad) clamp(1rem,2.2vw,1.9rem)}
