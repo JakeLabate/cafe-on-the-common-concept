@@ -1,9 +1,7 @@
 """Builds the site into the repo root. Run: python3 src/build.py"""
-import hashlib, html, json, pathlib, sys
+import hashlib, html, json, pathlib
 SRC = pathlib.Path(__file__).resolve().parent
 ROOT = SRC.parent
-sys.path.insert(0, str(SRC))
-from scene import scene
 
 SITE = "https://jakelabate.github.io/cafe-on-the-common-concept/"
 OFFICIAL = "https://cafeonthecommonwaltham.com/"
@@ -11,6 +9,10 @@ TEL = "+17816472456"
 MAPS = "https://www.google.com/maps/dir/?api=1&amp;destination=Cafe+on+the+Common%2C+677+Main+St%2C+Waltham%2C+MA+02451"
 INSTA = "https://www.instagram.com/cafe_on_the_common/"
 MENU = json.loads((SRC / "menu.json").read_text())
+PHOTOS = json.loads((SRC / "photos.json").read_text())
+REVIEWS = json.loads((SRC / "reviews.json").read_text())
+GOOGLE = "https://www.google.com/maps?cid=13822672471613822906"
+TRIP = "https://www.tripadvisor.com/Restaurant_Review-g41880-d4158163-Reviews-Cafe_on_the_Common-Waltham_Massachusetts.html"
 e = html.escape
 
 def ver(p):
@@ -19,7 +21,7 @@ def ver(p):
 BUSINESS = {
     "@context": "https://schema.org", "@type": "CafeOrCoffeeShop", "@id": SITE + "#business",
     "name": "Café on the Common", "url": SITE, "sameAs": [OFFICIAL, INSTA],
-    "image": [SITE + "assets/img/share.jpg", SITE + "assets/img/counter-1800.webp"],
+    "image": [SITE + "assets/img/" + f for f in ("window-2048.webp", "room-1046.webp", "building-1188.webp")],
     "telephone": "+1-781-647-2456", "foundingDate": "2004",
     "address": {"@type": "PostalAddress", "streetAddress": "677 Main St", "addressLocality": "Waltham",
                 "addressRegion": "MA", "postalCode": "02451", "addressCountry": "US"},
@@ -37,7 +39,7 @@ def menu_schema():
             it = {"@type": "MenuItem", "name": i["name"]}
             if i.get("desc"): it["description"] = i["desc"]
             if i["sizes"]:
-                it["offers"] = [{"@type": "Offer", "price": p, "priceCurrency": "USD", **({"name": n} if n else {})} for n, p in i["sizes"]]
+                it["offers"] = [{"@type": "Offer", "price": f"{float(p):.2f}", "priceCurrency": "USD", **({"name": n} if n else {})} for n, p in i["sizes"]]
             items.append(it)
         secs.append({"@type": "MenuSection", "name": s["title"], "hasMenuItem": items})
     return {"@context": "https://schema.org", "@type": "Menu", "@id": SITE + "menu/#menu", "name": "Café on the Common menu",
@@ -71,7 +73,7 @@ def page(path, title, desc, body, schema="", base="", cls=""):
 <meta property="og:image" content="{SITE}assets/img/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Café on the Common, 677 Main St, Waltham, above a photo of the counter">
+<meta property="og:image:alt" content="The front window of Café on the Common, with gold lettering and neon signs">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#17191c">
 <link rel="icon" href="{base}assets/img/favicon.svg" type="image/svg+xml">
@@ -87,7 +89,7 @@ def page(path, title, desc, body, schema="", base="", cls=""):
 <header class="top">
 <nav aria-label="Main">
 <a class="home" href="{base or './'}"{here('')}>Café on the Common</a>
-<ul><li><a href="{base}menu/"{here('menu/')}>Menu</a></li><li><a href="{base}#story">Story</a></li><li><a href="{base}#visit">Visit</a></li><li><a class="call" href="tel:{TEL}"><span class="long">781-647-2456</span><span class="short">Call</span></a></li></ul>
+<ul><li><a href="{base}menu/"{here('menu/')}>Menu</a></li><li><a href="{base}#inside">Inside</a></li><li class="opt"><a href="{base}#reviews">Reviews</a></li><li><a href="{base}#visit">Visit</a></li><li><a class="call" href="tel:{TEL}"><span class="long">781-647-2456</span><span class="short">Call</span></a></li></ul>
 </nav>
 {body}
 <footer class="foot">
@@ -96,12 +98,35 @@ def page(path, title, desc, body, schema="", base="", cls=""):
 <p>677 Main St, Waltham, MA 02451<br><a href="tel:{TEL}">781-647-2456</a><br>7 AM to 4 PM, every day</p>
 </div>
 <ul><li><a href="{base}menu/">Menu</a></li><li><a href="{base}#visit">Hours and directions</a></li><li><a href="{INSTA}">Instagram</a></li></ul>
-<p class="fine">This is an unofficial concept made to show what the café's website could be. The café did not commission it and has not checked it. For anything that matters, call the café or see <a href="{OFFICIAL}">cafeonthecommonwaltham.com</a>. The counter photo belongs to the café. This site has no sign-ups, cookies or trackers.</p>
+<p class="fine">This is an unofficial concept made to show what the café's website could be. The café did not commission it and has not checked it. For anything that matters, call the café or see <a href="{OFFICIAL}">cafeonthecommonwaltham.com</a>. Each photo and review belongs to the person or business named beside it, and is used here only to show the idea. This site has no sign-ups, cookies or trackers.</p>
 </footer>
 <script src="{base}assets/site.js?v={ver('assets/site.js')}" defer></script>
 </body>
 </html>
 """
+
+def img(k, base="", sizes="100vw", eager=False):
+    v = PHOTOS[k]; W, H = v["size"]
+    ss = ", ".join(f"{base}assets/img/{k}-{w}.webp {w}w" for w in v["widths"])
+    load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
+    return f'<img src="{base}assets/img/{k}-{v["widths"][0]}.webp" srcset="{ss}" sizes="{sizes}" width="{W}" height="{H}" alt="{e(v["alt"])}" {load}>'
+
+def credit(k):
+    v = PHOTOS[k]
+    url = v.get("url") or (GOOGLE if v["src"] == "Google" else TRIP)
+    who = v["src"] + " traveler" if v["by"] == "Traveler photo" else f'{v["by"]}, {v["src"]}'
+    return f'<a class="by" href="{url}">Photo: {e(who)}{", " + v["date"] if v["date"] else ""}</a>' + (' <a class="by" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>' if v.get("licence", "").startswith("CC") else "")
+
+def fig(k, cap="", base="", sizes="(max-width: 800px) 100vw, 50vw"):
+    v = PHOTOS[k]; a = v["size"][0] / v["size"][1]
+    c = f"<b>{cap}</b>" if cap else ""
+    return f'<figure class="{"w" if a > 1.1 else "t"}" style="--r:{a:.3f}">{img(k, base, sizes)}<figcaption>{c}{credit(k)}</figcaption></figure>'
+
+def quote(q):
+    who = e(q["who"]) + (f', {e(q["from"])}' if q.get("from") else "")
+    score = f'{q["score"]} of 5. ' if q.get("score") else ""
+    return (f'<li><blockquote cite="{e(q["url"])}"><p>{e(q["text"])}</p></blockquote>'
+            f'<p class="who"><b>{who}</b> <span>{score}<a href="{e(q["url"])}">{e(q["src"])}, {e(q["date"])}</a></span></p></li>')
 
 def prices(sizes):
     if not sizes: return ""
@@ -116,11 +141,12 @@ def item(i, h="h3"):
     return o + "</li>"
 
 def board(s):
+    pic = f'<figure class="bp">{img(s["photo"], "../", "(max-width: 560px) 100vw, (max-width: 1100px) 50vw, 33vw")}<figcaption>{credit(s["photo"])}</figcaption></figure>' if s.get("photo") else ""
     note = f'<p class="nt">{e(s["note"])}</p>' if s["note"] else ""
     tail = ""
     if s.get("tail"):
         tail = f'<div class="tail"><h3>{e(s["tail"]["title"])}</h3><p>{", ".join(e(x) for x in s["tail"]["list"])}</p></div>'
-    return (f'<section class="board c-{s["color"]}" id="{s["id"]}" aria-labelledby="h-{s["id"]}"><div class="slate"><h2 id="h-{s["id"]}">{e(s["title"])}</h2>{note}'
+    return (f'<section class="board c-{s["color"]}" id="{s["id"]}" aria-labelledby="h-{s["id"]}">{pic}<div class="slate"><h2 id="h-{s["id"]}">{e(s["title"])}</h2>{note}'
             f'<ul>{"".join(item(i) for i in s["items"])}</ul>{tail}</div></section>')
 
 def pick(sec, *names):
@@ -139,27 +165,45 @@ DRINKS = [
 def home():
     marks = [
         (12.5, 55, "Loose leaf tea", "Black, green, oolong and herbal, kept in jars. Small 2.95, large 3.95."),
-        (19.5, 12, "Nine flavors", "Vanilla, sugar free vanilla, hazelnut, almond, caramel, coconut, peppermint, pumpkin, gingerbread."),
+        (19.5, 12, "Twelve syrups", "Vanilla, caramel, hazelnut, lavender, cherry, gingerbread and more. The list is on the first board."),
         (42, 41, "Three roasts", "Birdwatchers is light, Moka Sumatra medium, Ring of Fire dark. All organic and fair trade."),
         (77, 80, "Pastries", "Under the lid by the register. See what is left when you get here."),
     ]
     dots = "".join(f'<span class="dot" style="left:{x}%;top:{y}%" aria-hidden="true">{n}</span>' for n, (x, y, _, _) in enumerate(marks, 1))
     caps = "".join(f"<li><h3>{t}</h3><p>{d}</p></li>" for _, _, t, d in marks)
     opts = "".join(f'<li><button type="button" data-drink="{k}" aria-pressed="{"true" if k == "latte" else "false"}"><b>{n}</b><span>{d}</span></button></li>' for k, n, d in DRINKS)
-    body = f"""<div class="mast"><h1>Café on the <span>Common</span></h1></div>
-</header>
+    G, T = REVIEWS["google"], REVIEWS["tripadvisor"]
+    bars = "".join(f'<li><span>{5 - n} star</span><i style="--w:{v / max(G["split"]) * 100:.1f}%"></i><span>{v}</span></li>' for n, v in enumerate(G["split"]))
+    body = f"""</header>
 <main id="main">
-<section class="window" aria-label="The view from the café">
-<div class="glass">{scene()}<div class="bars" aria-hidden="true"></div></div>
+<section class="front">
+<picture><source media="(max-width: 700px)" srcset="assets/img/window-m-1100.webp">{img("window", eager=True)}</picture>
 <div class="sill">
+<div><h1>Coffee, breakfast and lunch, right on Waltham Common</h1></div>
 <div class="now"><p class="state" data-state>Open 7 AM to 4 PM, every day</p>
-<p>Coffee, tea, breakfast and lunch at 677 Main St, right on Waltham Common.</p>
+<p>677 Main St. <a href="#reviews">{G["rating"]} on Google from {G["count"]} reviews</a>.</p>
 <p class="acts"><a class="btn" href="menu/">See the menu</a><a class="btn line" href="{MAPS}">Get directions</a></p></div>
-<div class="day" hidden><label for="hour">Slide through a day at the window</label>
-<div class="track"><span class="open" aria-hidden="true"></span><input id="hour" type="range" min="300" max="1200" step="5" value="600"></div>
-<div class="ticks" aria-hidden="true"><span style="--t:420">7 AM</span><span style="--t:660">11</span><span style="--t:960">4 PM</span></div>
-<p class="cap" data-cap></p></div>
 </div>
+<p class="under">{credit("window")}</p>
+</section>
+
+<section class="eat" aria-labelledby="h-eat">
+<div class="lead">
+{fig("croissant", "Bacon, egg and cheddar on a croissant")}
+<div><h2 id="h-eat">What people order</h2>
+<blockquote cite="{GOOGLE}"><p>Top 3 breakfast sandwich I've ever had.</p></blockquote>
+<p class="who"><b>John O</b> <span>5 of 5. <a href="{GOOGLE}">Google, December 2026</a></span></p>
+<p class="say2">Breakfast runs from 7. Lunch starts at 11, and the sandwiches come with chips.</p>
+<p><a class="btn gold" href="menu/">See the whole menu</a></p></div>
+</div>
+<div class="row">{fig("sandwich", "A lunch sandwich, with avocado and pickled onion")}{fig("pastry", "A seeded pastry and a latte")}{fig("latte", "Latte")}{fig("affogato", "Affogato, when it is on")}</div>
+<div class="row">{fig("cappuccino", "Cappuccino and a cookie")}{fig("takeaway", "To go, with cinnamon")}{fig("tea", "Loose leaf tea, 2.95 or 3.95")}</div>
+</section>
+
+<section class="rooms" id="inside" aria-labelledby="h-rooms">
+<div class="wallhead"><h2 id="h-rooms">Take a table, or the couch</h2><p>Two rooms with high ceilings, marble-top tables, plants and old photos of Waltham. There is Wi-Fi, too.</p></div>
+<div class="row">{fig("room", "The front room, looking through to the second one")}{fig("backroom", "The back room, with the couch")}</div>
+<div class="row">{fig("counter-2021", "Scones and muffins under glass")}{fig("bistro", "The bistro chairs, back in 2010")}</div>
 </section>
 
 <section class="counter" aria-labelledby="h-counter">
@@ -169,12 +213,24 @@ def home():
 <ol class="caps">{caps}</ol>
 </section>
 
+<section class="reviews" id="reviews" aria-labelledby="h-rev">
+<h2 id="h-rev">What people say</h2>
+<div class="scores">
+<div class="sc"><p class="num">{G["rating"]}</p><p><b>out of 5 on Google</b><br>{G["count"]} reviews<br><a href="{GOOGLE}">Read them all</a></p></div>
+<ul class="bars" aria-label="Google reviews by star rating">{bars}</ul>
+<div class="sc"><p class="num">{T["rating"]}</p><p><b>out of 5 on Tripadvisor</b><br>{T["count"]} reviews<br><a href="{TRIP}">Read them all</a></p></div>
+</div>
+<ul class="quotes">{"".join(quote(q) for q in REVIEWS["quotes"])}</ul>
+<p class="read">Quotes are word for word, some shortened. Scores are from the listings on {REVIEWS["read"]}.</p>
+</section>
+
 <section class="wall" aria-labelledby="h-boards">
-<div class="wallhead"><h2 id="h-boards">On the boards</h2><p>The menu is chalked up over the counter. Here is some of it. Prices come from photos of the boards, so a few may have gone up.</p></div>
+<div class="wallhead"><h2 id="h-boards">On the boards</h2><p>The menu is chalked up over the counter. Lunch and salad prices here are from the July 2026 boards.</p></div>
+<figure class="wide">{img("boards", sizes="92vw")}<figcaption>{credit("boards")}</figcaption></figure>
 <div class="boards three">
 <div class="board c-yellow"><div class="slate"><h3>Breakfast</h3><ul>{pick("breakfast", "Breakfast sandwich", "Breakfast rollup", "Quiche of the day")}</ul></div></div>
 <div class="board c-orange"><div class="slate"><h3>Lunch, from 11</h3><ul>{pick("lunch", "Walt Ham", "Chicken", "Garden Club")}</ul></div></div>
-<div class="board c-green"><div class="slate"><h3>In the cup</h3><ul>{pick("tea", "Waltham Fog")}{pick("coffee", "Drip coffee")}{pick("espresso", "The Aussie")}</ul></div></div>
+<div class="board c-green"><div class="slate"><h3>In the cup</h3><ul>{pick("tea", "Waltham Fog", "Loose leaf tea")}{pick("espresso", "Café latte")}</ul></div></div>
 </div>
 <p class="more"><a class="btn dark" href="menu/">Read all six boards</a></p>
 </section>
@@ -195,6 +251,8 @@ def home():
 <p>The café opened in 2004 in the old Allegro Printing storefront, across Main Street from the Common. In 2006 it spread into the space next door, which started out as an ice cream shop called Sebastian and Alexander's. Now it is two adjoining rooms with couches, marble-top tables and big windows.</p>
 <p>The view is older. Waltham had no real center until the 1830s, when the Boston Manufacturing Company gave the town the land that became the Common. It is about 2.4 acres of tall trees, paths and monuments, with City Hall on one corner and a bandstand near the middle.</p>
 </div>
+<div class="row">{fig("building", "The corner of Main Street, 2010")}{fig("pillar", "The sign on the corner")}</div>
+<div class="row">{fig("common", "The Common, across the street")}{fig("postcard", "City Hall and the Common on an old postcard")}</div>
 </section>
 
 <section class="visit" id="visit" aria-labelledby="h-visit">
@@ -210,6 +268,7 @@ def home():
 <li><b>By train or bus</b> Waltham station is on the far side of the Common, on Carter St. Fitchburg Line trains and buses 61, 70, 553, 554, 556 and 558 stop there.</li>
 <li><b>By car</b> Street parking nearby.</li>
 </ul></div>
+<figure class="doorp">{img("door", sizes="(max-width: 1100px) 50vw, 27vw")}<figcaption><b>Look for 677 over the door</b>{credit("door")}</figcaption></figure>
 <figure class="map"><svg viewBox="0 0 640 560" role="img" aria-label="Map: the café is on the north side of Main Street near Moody Street, facing Waltham Common. City Hall is on the corner of Main and Elm. The train station is on Carter Street, south of the Common.">
 <rect class="m-bg" width="640" height="560"/>
 <path class="m-green" d="M176 170h300v250H176z"/>
@@ -222,7 +281,7 @@ def home():
 <g class="m-t"><text x="575" y="141">Main St</text><text x="146" y="320" transform="rotate(-90 146 320)">Moody St</text><text x="146" y="62" transform="rotate(-90 146 62)">Lexington St</text><text x="506" y="320" transform="rotate(-90 506 320)">Elm St</text><text x="580" y="451">Carter St</text></g>
 <g class="m-l"><text x="426" y="210">City Hall</text><text x="326" y="336">Bandstand</text><text x="250" y="270" class="m-c">The Common</text><text x="310" y="512">Waltham station</text></g>
 <g class="m-pin"><path d="M196 128l-14 -20h28z"/><rect x="162" y="40" width="236" height="68" rx="3"/><text x="280" y="70">Café on the Common</text><text x="280" y="94" class="sm">677 Main St</text></g>
-</svg><figcaption>Not to scale. North is up.</figcaption></figure>
+</svg><figcaption><b>Across from the Common</b>Not to scale. North is up.</figcaption></figure>
 </section>
 </main>"""
     return page("", "Café on the Common | Coffee, breakfast and lunch in Waltham, MA",
@@ -233,7 +292,7 @@ BUILD = [
     ("base", "Bread or wrap", "radio", ["Whole wheat", "Sourdough", "Ciabatta", "Tomato wrap", "Wheat wrap", "Spinach wrap"]),
     ("meat", "Meat", "radio", ["No meat", "Chicken", "Chicken salad", "Turkey", "Ham"]),
     ("cheese", "Cheese", "radio", ["No cheese", "Swiss", "Provolone", "Muenster", "Cheddar", "Feta"]),
-    ("veg", "Veggies", "checkbox", ["Romaine", "Mesclun", "Tomato", "Red onion", "Roasted red pepper", "Cucumber", "Avocado (+1.25)"]),
+    ("veg", "Veggies", "checkbox", ["Romaine", "Mesclun", "Tomato", "Red onion", "Roasted red pepper", "Cucumber", "Avocado"]),
     ("spread", "Spread", "checkbox", ["Dijon", "Mayo", "Pesto", "Hummus", "Zesty aioli", "Hot sauce"]),
 ]
 
@@ -247,18 +306,19 @@ def menu():
     body = f"""<div class="mast small"><h1>Menu</h1><p>Open 7 AM to 4 PM, every day. Lunch from 11.</p></div>
 </header>
 <main id="main" class="menu">
+<figure class="band">{img("machine", "../", eager=True)}<figcaption>{credit("machine")}</figcaption></figure>
 <nav class="jump" aria-label="Menu sections"><ul>{jump}</ul></nav>
-<p class="pnote">Prices are copied from photos of the café's chalkboards, and the lunch and salad photos are older, so expect some to have gone up. The board at the counter has the last word. Allergies? Ask at the counter.</p>
+<p class="pnote">Lunch and salad prices are from the July 2026 boards. Breakfast and drink prices come from older photos of the boards, so some may have gone up. Where the new price could not be read, it says so. The board at the counter has the last word. Allergies? Ask at the counter.</p>
 <div class="boards all">{"".join(board(s) for s in MENU)}</div>
 <section class="build" id="build" aria-labelledby="h-build">
 <div><h2 id="h-build">Build your own</h2>
-<p>Choose what goes in, then show this ticket at the counter. It comes with chips and a pickle. Nothing is sent from this page.</p>
+<p>Choose what goes in, then show this ticket at the counter. $12 on the July 2026 board, $3 more with meat, chips included. Nothing is sent from this page.</p>
 <form onsubmit="return false">{sets}</form></div>
-<div class="ticket" aria-live="polite"><p class="th">For the counter</p><p class="ord" data-ticket>Turkey and cheddar on sourdough, with romaine, tomato and dijon.</p><p class="tf">Chips and a pickle on the side. The price is on the board.</p></div>
+<div class="ticket" aria-live="polite"><p class="th">For the counter</p><p class="ord" data-ticket>Turkey and cheddar on sourdough, with romaine, tomato and dijon.</p><p class="tf">With chips. <b data-total>$15</b></p></div>
 </section>
 </main>"""
     return page("menu/", "Menu | Café on the Common, Waltham, MA",
-                "The full menu at Café on the Common in Waltham: drip coffee, espresso, loose leaf tea, the Waltham Fog, breakfast sandwiches, burritos, salads and lunch, with board prices.",
+                "The full menu at Café on the Common in Waltham: drip coffee, espresso, loose leaf tea, the Waltham Fog, breakfast sandwiches, salads and lunch, with photos and board prices.",
                 body, ld(menu_schema(), crumbs()), "../")
 
 def lost():
@@ -274,5 +334,5 @@ def write(p, s):
 write("index.html", home()); write("menu/index.html", menu()); write("404.html", lost())
 write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-      + "".join(f"<url><loc>{SITE}{p}</loc><lastmod>2026-12-30</lastmod></url>\n" for p in ("", "menu/")) + "</urlset>\n")
+      + "".join(f"<url><loc>{SITE}{p}</loc><lastmod>2026-12-31</lastmod></url>\n" for p in ("", "menu/")) + "</urlset>\n")
 write(".nojekyll", "")

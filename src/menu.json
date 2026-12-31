@@ -1,59 +1,447 @@
 [
- {"id":"breakfast","title":"Breakfast","color":"yellow","note":"",
-  "items":[
-   {"name":"Breakfast sandwich","sizes":[["egg + cheese","6.99"],["with meat","7.99"]],"desc":"On a bagel, sourdough, wheat or brioche. Meat is bacon, sausage, turkey sausage or ham. Avocado is $1 more."},
-   {"name":"Breakfast rollup","sizes":[["","6.50"]],"desc":"Spinach frittata, with tomato, onion and cheese if you like. Add bacon, sausage, turkey sausage, ham or avocado for $1."},
-   {"name":"Quiche of the day","sizes":[["slice","5.50"],["with a roll","5.75"]],"desc":"Ask what we have today. Ham and cheddar, spinach and feta, chorizo and kale, sausage with pepper and onion, and broccoli and cheddar have all been on the board."}
-  ]},
- {"id":"coffee","title":"Brewed coffee","color":"white","note":"All of our beans are organic and fair trade.",
-  "items":[
-   {"name":"Drip coffee","sizes":[["sm","2.25"],["med","2.75"],["lg","3.25"],["xl","3.75"]],"desc":"Birdwatchers is the light roast, Moka Sumatra the medium, Ring of Fire the dark."},
-   {"name":"Au lait","sizes":[["sm","2.75"],["med","3.25"],["lg","3.75"]]},
-   {"name":"Iced coffee","sizes":[["sm","2.95"],["lg","3.95"]]},
-   {"name":"Cold brew","sizes":[["sm","3.50"],["lg","4.50"]]}
+ {
+  "id": "breakfast",
+  "title": "Breakfast",
+  "color": "yellow",
+  "note": "",
+  "items": [
+   {
+    "name": "Breakfast sandwich",
+    "sizes": [
+     [
+      "egg + cheese",
+      "6.99"
+     ],
+     [
+      "with meat",
+      "7.99"
+     ]
+    ],
+    "desc": "On a bagel, sourdough, wheat or brioche. Meat is bacon, sausage, turkey sausage or ham. Avocado is $1 more."
+   },
+   {
+    "name": "Breakfast rollup",
+    "sizes": [
+     [
+      "",
+      "6.50"
+     ]
+    ],
+    "desc": "Spinach frittata, with tomato, onion and cheese if you like. Add bacon, sausage, turkey sausage, ham or avocado for $1."
+   },
+   {
+    "name": "Quiche of the day",
+    "sizes": [
+     [
+      "slice",
+      "5.50"
+     ],
+     [
+      "with a roll",
+      "5.75"
+     ]
+    ],
+    "desc": "Ask what we have today. Ham and cheddar, spinach and feta, chorizo and kale, sausage with pepper and onion, and broccoli and cheddar have all been on the board."
+   }
   ],
-  "tail":{"title":"Try a flavor","list":["Vanilla","Sugar free vanilla","Hazelnut","Almond","Caramel","Coconut","Peppermint","Pumpkin","Gingerbread"]}},
- {"id":"espresso","title":"Espresso drinks","color":"blue","note":"",
-  "items":[
-   {"name":"Espresso","sizes":[["single","2.25"],["double","3.25"],["triple","4.25"]]},
-   {"name":"Americano","sizes":[["single","2.95"],["double","3.95"],["triple","4.95"]],"desc":"Iced: small 2.95, large 4.95."},
-   {"name":"Macchiato","sizes":[["single","2.95"],["double","3.95"],["triple","4.95"]]},
-   {"name":"Caf\u00e9 latte","sizes":[["sm","3.25"],["med","4.25"],["lg","5.25"]],"desc":"Hot or iced."},
-   {"name":"Cappuccino","sizes":[["sm","3.25"],["med","4.25"],["lg","5.25"]]},
-   {"name":"Mocha latte","sizes":[["sm","3.50"],["med","4.50"],["lg","5.50"]]},
-   {"name":"Caramel macchiato","sizes":[],"desc":"Three sizes, hot or iced. Price at the board."},
-   {"name":"The Aussie","sizes":[["one size","4.25"]],"desc":"Two shots of espresso with six ounces of steamed milk."},
-   {"name":"Affogato","sizes":[["","6.95"]],"desc":"A double shot of espresso poured over vanilla ice cream. A warm-weather special."}
-  ]},
- {"id":"tea","title":"Tea and everything else","color":"green","note":"",
-  "items":[
-   {"name":"Loose leaf tea","sizes":[["sm","2.95"],["lg","3.95"]],"list":[["Black","Blue Flower Earl Grey, Decaf English Breakfast, Irish Breakfast"],["Green","China Green, Moroccan Mint, Sencha"],["Oolong","Jade, Iron Goddess"],["Herbal","Crimson Berry, Ginger Lemon, Lemon Chamomile, Peppermint, Rooibos"]]},
-   {"name":"Waltham Fog","star":true,"sizes":[["sm","3.50"],["med","3.95"],["lg","4.50"]],"desc":"Earl Grey with steamed milk and vanilla, topped with cinnamon."},
-   {"name":"Chai tea latte","sizes":[["sm","2.95"],["med","3.50"],["lg","3.95"],["xl","4.50"]]},
-   {"name":"Rooibos latte","sizes":[["sm","3.50"],["med","3.95"],["lg","4.50"]]},
-   {"name":"Matcha latte","sizes":[["sm","3.95"],["med","4.50"],["lg","4.95"],["xl","5.50"]]},
-   {"name":"Iced tea","sizes":[["sm","2.95"],["lg","3.95"]],"desc":"Black, green or crimson berry."},
-   {"name":"Lemonade","sizes":[["sm","2.95"],["lg","3.95"]]}
-  ]},
- {"id":"lunch","title":"Lunch","color":"orange","note":"From 11 AM.",
-  "items":[
-   {"name":"Walt Ham","star":true,"sizes":[["","8.95"]],"desc":"Hickory ham, romaine, Swiss and dijon on sourdough."},
-   {"name":"Chicken","sizes":[["","8.95"]],"desc":"24 hour pulled chicken, roasted red peppers, provolone and pesto on whole wheat."},
-   {"name":"Turkey","sizes":[["","8.95"]],"desc":"Thin sliced turkey, tomato, cheddar and mayo on whole wheat."},
-   {"name":"Vegan","sizes":[["","7.95"]],"desc":"Tomato, red onion, roasted red peppers, mesclun, cucumber and hummus on whole wheat."},
-   {"name":"Garden Club","sizes":[["","8.95"]],"desc":"Avocado, cucumber, tomato, house pickled red onion and zesty aioli."},
-   {"name":"Grilled cheese","sizes":[["","5.75"]],"desc":"Your choice of cheese and bread, grilled panini style, with chips and a pickle."},
-   {"name":"Zesty grilled cheese","sizes":[["","6.75"]],"desc":"The grilled cheese with tomato and a zesty chili aioli."},
-   {"name":"Avocado toast","sizes":[["","7.50"]],"desc":"Tomato, pickled onion and zesty aioli. There is a tomato, onion and feta one too."},
-   {"name":"Burrito","sizes":[["veggie","7.95"],["chicken","8.95"]],"desc":"Rice, pinto beans, red onion, tomato, sour cream, salsa, cheddar and lettuce in your choice of wrap. The spiced pulled chicken is mild."}
-  ]},
- {"id":"soup-salad","title":"Soup, salad, specials","color":"pink","note":"",
-  "items":[
-   {"name":"Soup of the day","sizes":[["bowl","6.50"],["+ grilled cheese","10.95"],["+ zesty","11.95"]],"desc":"Changes daily. Tomato and carrot has been one of them."},
-   {"name":"Caesar salad or wrap","sizes":[["","7.95"],["with meat","8.45"]],"desc":"Crisp romaine tossed in our house dressing, with parmesan and croutons."},
-   {"name":"Mesclun salad or wrap","sizes":[["","8.45"],["with meat","9.50"]],"desc":"Spring mix, cucumbers, tomatoes, roasted peppers, onions and feta, tossed in our house balsamic."},
-   {"name":"Side salad","sizes":[["","4.25"],["with meat","5.25"]]},
-   {"name":"Mediterranean panini","sizes":[["","10.95"]],"desc":"A past special: feta and black olive spread with cucumber, tomato and roasted red peppers on your choice of bread. Meat is $1 more."},
-   {"name":"Turmeric ginger chai","sizes":[],"desc":"Another one that comes and goes. Look for it on the specials board."}
-  ]}
+  "photo": "croissant"
+ },
+ {
+  "id": "coffee",
+  "title": "Brewed coffee",
+  "color": "white",
+  "note": "All of our beans are organic and fair trade. New prices are on the board at the counter.",
+  "items": [
+   {
+    "name": "Drip coffee",
+    "sizes": [],
+    "desc": "Small to extra large. Birdwatchers is the light roast, Moka Sumatra the medium, Ring of Fire the dark."
+   },
+   {
+    "name": "Au lait",
+    "sizes": [],
+    "desc": "Brewed coffee with steamed milk."
+   },
+   {
+    "name": "Iced coffee",
+    "sizes": []
+   },
+   {
+    "name": "Cold brew",
+    "sizes": []
+   }
+  ],
+  "tail": {
+   "title": "Add a syrup",
+   "list": [
+    "Vanilla",
+    "Sugar free vanilla",
+    "Caramel",
+    "Hazelnut",
+    "Almond",
+    "Peppermint",
+    "Mocha",
+    "Cherry",
+    "Gingerbread",
+    "Lavender",
+    "Pumpkin spice",
+    "Raspberry"
+   ]
+  },
+  "photo": "takeaway"
+ },
+ {
+  "id": "espresso",
+  "title": "Espresso drinks",
+  "color": "blue",
+  "note": "Whole, 2%, soy, almond or oat milk.",
+  "items": [
+   {
+    "name": "Espresso",
+    "sizes": [
+     [
+      "single",
+      "2.25"
+     ],
+     [
+      "double",
+      "3.25"
+     ],
+     [
+      "triple",
+      "4.25"
+     ]
+    ]
+   },
+   {
+    "name": "Americano",
+    "sizes": [],
+    "desc": "Hot or iced. Price at the board."
+   },
+   {
+    "name": "Macchiato",
+    "sizes": [],
+    "desc": "Price at the board."
+   },
+   {
+    "name": "Café latte",
+    "sizes": [
+     [
+      "sm",
+      "3.25"
+     ],
+     [
+      "med",
+      "4.25"
+     ],
+     [
+      "lg",
+      "5.25"
+     ]
+    ],
+    "desc": "Hot or iced."
+   },
+   {
+    "name": "Cappuccino",
+    "sizes": [
+     [
+      "sm",
+      "3.25"
+     ],
+     [
+      "med",
+      "4.25"
+     ],
+     [
+      "lg",
+      "5.25"
+     ]
+    ]
+   },
+   {
+    "name": "Mocha latte",
+    "sizes": [
+     [
+      "sm",
+      "3.50"
+     ],
+     [
+      "med",
+      "4.50"
+     ],
+     [
+      "lg",
+      "5.50"
+     ]
+    ]
+   },
+   {
+    "name": "Caramel macchiato",
+    "sizes": [],
+    "desc": "Hot or iced. Price at the board."
+   },
+   {
+    "name": "Honey cinnamon latte",
+    "sizes": [],
+    "desc": "Hot or iced. Price at the board."
+   },
+   {
+    "name": "Flat white, cortado, dirty chai",
+    "sizes": [],
+    "desc": "Price at the board."
+   },
+   {
+    "name": "Affogato",
+    "sizes": [
+     [
+      "",
+      "6.95"
+     ]
+    ],
+    "desc": "A double shot of espresso poured over vanilla ice cream. A special that comes and goes."
+   }
+  ],
+  "photo": "latte"
+ },
+ {
+  "id": "tea",
+  "title": "Tea and everything else",
+  "color": "green",
+  "note": "",
+  "items": [
+   {
+    "name": "Loose leaf tea",
+    "sizes": [
+     [
+      "sm",
+      "2.95"
+     ],
+     [
+      "lg",
+      "3.95"
+     ]
+    ],
+    "list": [
+     [
+      "Black",
+      "Blue Flower Earl Grey, Decaf English Breakfast, Irish Breakfast"
+     ],
+     [
+      "Green",
+      "China Green, Moroccan Mint, Sencha"
+     ],
+     [
+      "Oolong",
+      "Jade, Iron Goddess"
+     ],
+     [
+      "Herbal",
+      "Crimson Berry, Ginger Lemon, Lemon Chamomile, Peppermint, Rooibos"
+     ]
+    ]
+   },
+   {
+    "name": "Waltham Fog",
+    "star": true,
+    "sizes": [
+     [
+      "sm",
+      "3.50"
+     ],
+     [
+      "med",
+      "3.95"
+     ],
+     [
+      "lg",
+      "4.50"
+     ]
+    ],
+    "desc": "Earl Grey with steamed milk and vanilla, topped with cinnamon."
+   },
+   {
+    "name": "London Fog",
+    "sizes": [],
+    "desc": "Price at the board."
+   },
+   {
+    "name": "Chai tea latte",
+    "sizes": [],
+    "desc": "Hot or iced. Price at the board."
+   },
+   {
+    "name": "Rooibos latte",
+    "sizes": [
+     [
+      "sm",
+      "3.50"
+     ],
+     [
+      "med",
+      "3.95"
+     ],
+     [
+      "lg",
+      "4.50"
+     ]
+    ]
+   },
+   {
+    "name": "Matcha latte",
+    "sizes": [],
+    "desc": "Hot or iced. Price at the board."
+   },
+   {
+    "name": "Iced tea",
+    "sizes": [
+     [
+      "sm",
+      "2.95"
+     ],
+     [
+      "lg",
+      "3.95"
+     ]
+    ],
+    "desc": "Black, green or crimson berry."
+   },
+   {
+    "name": "Lemonade",
+    "sizes": [
+     [
+      "sm",
+      "2.95"
+     ],
+     [
+      "lg",
+      "3.95"
+     ]
+    ]
+   },
+   {
+    "name": "Hot chocolate",
+    "sizes": [],
+    "desc": "Price at the board."
+   }
+  ],
+  "photo": "tea"
+ },
+ {
+  "id": "lunch",
+  "title": "Lunch",
+  "color": "orange",
+  "note": "From 11 AM. Sandwiches come with chips.",
+  "items": [
+   {
+    "name": "Walt Ham",
+    "star": true,
+    "sizes": [
+     [
+      "",
+      "13"
+     ]
+    ],
+    "desc": "Hickory ham, romaine, Swiss and dijon on sourdough."
+   },
+   {
+    "name": "Chicken",
+    "sizes": [
+     [
+      "",
+      "13"
+     ]
+    ],
+    "desc": "Pulled chicken, roasted red peppers, provolone and pesto on whole wheat."
+   },
+   {
+    "name": "Turkey",
+    "sizes": [
+     [
+      "",
+      "13"
+     ]
+    ],
+    "desc": "Thin sliced turkey, tomato, cheddar and mayo on whole wheat."
+   },
+   {
+    "name": "Garden Club",
+    "sizes": [
+     [
+      "",
+      "13"
+     ]
+    ],
+    "desc": "Avocado, cucumber, tomato, house pickled red onion and zesty aioli."
+   },
+   {
+    "name": "Grilled cheese",
+    "sizes": [
+     [
+      "",
+      "10"
+     ]
+    ],
+    "desc": "Your choice of cheese and bread, grilled panini style."
+   },
+   {
+    "name": "Zesty grilled cheese",
+    "sizes": [
+     [
+      "",
+      "12"
+     ]
+    ],
+    "desc": "The grilled cheese with tomato and a zesty chili aioli."
+   },
+   {
+    "name": "Build a sandwich",
+    "sizes": [
+     [
+      "",
+      "12"
+     ]
+    ],
+    "desc": "Hot or cold, on the bread you like. Meat is $3 more."
+   },
+   {
+    "name": "Avocado toast",
+    "sizes": [],
+    "desc": "Tomato, pickled onion and zesty aioli. Price at the board."
+   }
+  ],
+  "photo": "sandwich"
+ },
+ {
+  "id": "soup-salad",
+  "title": "Soup and salad",
+  "color": "pink",
+  "note": "",
+  "items": [
+   {
+    "name": "Caesar salad",
+    "sizes": [
+     [
+      "",
+      "12"
+     ]
+    ],
+    "desc": "Crisp romaine tossed in our house dressing, with parmesan and croutons. Add meat for $3."
+   },
+   {
+    "name": "House salad",
+    "sizes": [
+     [
+      "",
+      "12"
+     ]
+    ],
+    "desc": "Spring mix, cucumbers, tomatoes, roasted peppers, onions and feta, tossed in our house balsamic. Add meat for $3."
+   },
+   {
+    "name": "Soup of the day",
+    "sizes": [],
+    "desc": "Changes daily. Tomato and carrot has been one of them. Price at the board."
+   }
+  ]
+ }
 ]

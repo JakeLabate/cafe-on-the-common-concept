@@ -1,0 +1,128 @@
+{
+ "read": "December 31, 2026",
+ "google": {
+  "rating": "4.2",
+  "count": 564,
+  "split": [
+   345,
+   108,
+   51,
+   25,
+   35
+  ]
+ },
+ "tripadvisor": {
+  "rating": "3.9",
+  "count": 30
+ },
+ "quotes": [
+  {
+   "who": "Lynda F",
+   "from": "Waltham",
+   "score": 5,
+   "text": "The staff is attentive and friendly. The coffee is the best in Waltham. Food is delicious as well.",
+   "src": "Tripadvisor",
+   "date": "March 2024",
+   "url": "https://www.tripadvisor.com/ShowUserReviews-g41880-d4158163-r942387432-Cafe_on_the_Common-Waltham_Massachusetts.html"
+  },
+  {
+   "who": "Katherine Jarvis",
+   "from": "",
+   "score": 5,
+   "text": "I got a black tea and a sandwich it was delicious. Plenty of seats and plenty of outlets. Perfect respite from the heat of summer.",
+   "src": "Google",
+   "date": "2026",
+   "url": "https://www.google.com/maps?cid=13822672471613822906"
+  },
+  {
+   "who": "Caroline",
+   "from": "",
+   "score": "",
+   "text": "I would say that this is absolutely one of the most underrated gems in the area.",
+   "src": "The Overgrown Footpath",
+   "date": "July 2021",
+   "url": "https://overgrownfootpath.wordpress.com/2021/07/04/thoughts-from-my-local-coffee-shop/"
+  },
+  {
+   "who": "christopherbO9687MP",
+   "from": "Acton, MA",
+   "score": 4,
+   "text": "… the turkey sandwich on whole wheat was tasty and served promptly.",
+   "src": "Tripadvisor",
+   "date": "June 2025",
+   "url": "https://www.tripadvisor.com/ShowUserReviews-g41880-d4158163-r1013679380-Cafe_on_the_Common-Waltham_Massachusetts.html"
+  },
+  {
+   "who": "Barbara M",
+   "from": "",
+   "score": 4,
+   "text": "A place to slow down, sit, relax and enjoy your beverage. Nice counter staff. I always feel welcome.",
+   "src": "Tripadvisor",
+   "date": "August 2020",
+   "url": "https://www.tripadvisor.com/ShowUserReviews-g41880-d4158163-r765870961-Cafe_on_the_Common-Waltham_Massachusetts.html"
+  },
+  {
+   "who": "Long Nguyen",
+   "from": "Amherst, MA",
+   "score": 5,
+   "text": "The cafe is also spacious with comfortable chairs and tables, nice music, tall ceiling so that one feels comfortable sitting there.",
+   "src": "Tripadvisor",
+   "date": "January 2019",
+   "url": "https://www.tripadvisor.com/ShowUserReviews-g41880-d4158163-r644056636-Cafe_on_the_Common-Waltham_Massachusetts.html"
+  },
+  {
+   "who": "JeromeB101",
+   "from": "Columbia, MD",
+   "score": 5,
+   "text": "The seating was plentiful, the service quick, the tables and couches comfortable.",
+   "src": "Tripadvisor",
+   "date": "February 2018",
+   "url": "https://www.tripadvisor.com/ShowUserReviews-g41880-d4158163-r559742946-Cafe_on_the_Common-Waltham_Massachusetts.html"
+  },
+  {
+   "who": "Deb255",
+   "from": "Newton, MA",
+   "score": "",
+   "text": "Staff is friendly and fast. The coffee is excellent and pastries are, too!",
+   "src": "Tripadvisor",
+   "date": "January 2018",
+   "url": "https://www.tripadvisor.com/ShowUserReviews-g41880-d4158163-r556948355-Cafe_on_the_Common-Waltham_Massachusetts.html"
+  },
+  {
+   "who": "erikfish",
+   "from": "Waltham",
+   "score": "",
+   "text": "We love the food, the beverages, the atmosphere and the staff …",
+   "src": "Tripadvisor",
+   "date": "August 2017",
+   "url": "https://www.tripadvisor.com/ShowUserReviews-g41880-d4158163-r510781003-Cafe_on_the_Common-Waltham_Massachusetts.html"
+  },
+  {
+   "who": "malbatross",
+   "from": "Waltham",
+   "score": "",
+   "text": "Great place I've been to many times.",
+   "src": "Tripadvisor",
+   "date": "July 2017",
+   "url": "https://www.tripadvisor.com/ShowUserReviews-g41880-d4158163-r499133863-Cafe_on_the_Common-Waltham_Massachusetts.html"
+  },
+  {
+   "who": "Paul Angiolillo",
+   "from": "",
+   "score": "",
+   "text": "Laidback and cosmopolitan -- sit as long as you like.",
+   "src": "Waltham Patch",
+   "date": "February 2012",
+   "url": "https://patch.com/massachusetts/waltham/bites-nearby-cafe-on-the-common"
+  },
+  {
+   "who": "Erin Elizabeth Wells",
+   "from": "",
+   "score": "",
+   "text": "It has just a hint of the French bistro experience, while feeling spacious, warm, and friendly.",
+   "src": "The Working Cafe",
+   "date": "September 2010",
+   "url": "https://theworkingcafe.wordpress.com/2010/09/27/cafe-on-the-common-in-waltham-ma/"
+  }
+ ]
+}
