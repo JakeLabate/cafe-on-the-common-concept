@@ -170,7 +170,7 @@ def home():
 </section>
 
 <section class="wall" aria-labelledby="h-boards">
-<div class="wallhead"><h2 id="h-boards">On the boards</h2><p>The menu is chalked up over the counter. Here is some of it.</p></div>
+<div class="wallhead"><h2 id="h-boards">On the boards</h2><p>The menu is chalked up over the counter. Here is some of it. Prices come from photos of the boards, so a few may have gone up.</p></div>
 <div class="boards three">
 <div class="board c-yellow"><div class="slate"><h3>Breakfast</h3><ul>{pick("breakfast", "Breakfast sandwich", "Breakfast rollup", "Quiche of the day")}</ul></div></div>
 <div class="board c-orange"><div class="slate"><h3>Lunch, from 11</h3><ul>{pick("lunch", "Walt Ham", "Chicken", "Garden Club")}</ul></div></div>
