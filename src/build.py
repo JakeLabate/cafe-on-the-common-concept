@@ -225,8 +225,8 @@ def home():
 </section>
 
 <section class="wall" aria-labelledby="h-boards">
-<div class="wallhead"><h2 id="h-boards">On the boards</h2><p>The menu is chalked up over the counter. Lunch and salad prices here are from the July 2026 boards.</p></div>
-<figure class="wide">{img("boards", sizes="92vw")}<figcaption>{credit("boards")}</figcaption></figure>
+<div class="wallhead two"><div><h2 id="h-boards">On the boards</h2><p>The menu is chalked up over the counter. Lunch and salad prices here are from the July 2026 boards.</p></div>
+<figure class="wide">{img("boards", sizes="(max-width: 800px) 92vw, 55vw")}<figcaption>{credit("boards")}</figcaption></figure></div>
 <div class="boards three">
 <div class="board c-yellow"><div class="slate"><h3>Breakfast</h3><ul>{pick("breakfast", "Breakfast sandwich", "Breakfast rollup", "Quiche of the day")}</ul></div></div>
 <div class="board c-orange"><div class="slate"><h3>Lunch, from 11</h3><ul>{pick("lunch", "Walt Ham", "Chicken", "Garden Club")}</ul></div></div>
@@ -302,11 +302,11 @@ def menu():
         f'<fieldset><legend>{t}</legend>' + "".join(
             f'<label><input type="{ty}" name="{n}" value="{e(o.split(" (")[0])}"{" checked" if o in start else ""}><span>{e(o)}</span></label>' for o in os) + "</fieldset>"
         for n, t, ty, os in BUILD)
-    jump = "".join(f'<li><a href="#{s["id"]}">{e(s["title"].split(",")[0].replace(" and everything else", "").replace("Soup", "Soup and salad"))}</a></li>' for s in MENU) + '<li><a href="#build">Build your own</a></li>'
+    jump = "".join(f'<li><a href="#{s["id"]}">{e(s["title"].split(",")[0].replace(" and everything else", ""))}</a></li>' for s in MENU) + '<li><a href="#build">Build your own</a></li>'
     body = f"""<div class="mast small"><h1>Menu</h1><p>Open 7 AM to 4 PM, every day. Lunch from 11.</p></div>
 </header>
 <main id="main" class="menu">
-<figure class="band">{img("machine", "../", eager=True)}<figcaption>{credit("machine")}</figcaption></figure>
+<figure class="band">{img("counter-low", "../", eager=True)}<figcaption>{credit("counter-low")}</figcaption></figure>
 <nav class="jump" aria-label="Menu sections"><ul>{jump}</ul></nav>
 <p class="pnote">Lunch and salad prices are from the July 2026 boards. Breakfast and drink prices come from older photos of the boards, so some may have gone up. Where the new price could not be read, it says so. The board at the counter has the last word. Allergies? Ask at the counter.</p>
 <div class="boards all">{"".join(board(s) for s in MENU)}</div>

@@ -77,7 +77,8 @@ figcaption{margin-top:.55rem}
 .rooms{background:repeating-linear-gradient(90deg,var(--wall) 0 46px,var(--groove) 46px 48px);padding:clamp(2.8rem,6vw,5.4rem) var(--pad)}
 .rooms img,.wide img{border:clamp(6px,.8vw,12px) solid var(--slate)}
 .rooms figcaption,.wide figcaption{background:var(--wall);width:fit-content;padding:.1rem .5rem .2rem 0}
-.wide{margin:0 0 2.2rem;max-width:1300px}
+.wide{margin:0}
+.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:1.4rem clamp(1.6rem,4vw,4rem);align-items:center}
 
 .reviews{background:var(--gold);color:var(--slate);padding:clamp(2.8rem,6vw,5.4rem) var(--pad)}
 .scores{display:grid;grid-template-columns:auto minmax(0,24rem) auto;gap:1.4rem clamp(1.6rem,4vw,4rem);align-items:center;justify-content:start;margin:1.6rem 0 clamp(1.8rem,3.4vw,3rem)}
@@ -193,7 +194,7 @@ figcaption{margin-top:.55rem}
 /* Menu page */
 .menu{padding:0 var(--pad) clamp(3rem,6vw,5rem)}
 .band{margin:0 calc(var(--pad)*-1);background:var(--slate);color:var(--white)}
-.band img{height:clamp(220px,44vh,460px);object-fit:cover;object-position:50% 40%}
+.band img{height:clamp(220px,44vh,460px);object-fit:cover;object-position:50% 80%}
 .band figcaption{margin:0;padding:.4rem var(--pad) .6rem}
 .jump{position:sticky;top:0;z-index:3;background:var(--gold);margin:0 calc(var(--pad)*-1);padding:0 calc(var(--pad) - .7rem);overflow-x:auto;scrollbar-width:none}
 .jump::-webkit-scrollbar{display:none}
@@ -238,7 +239,7 @@ fieldset input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3p
   body{font-size:1.125rem}
   .mast h1{font-size:clamp(2.9rem,16.6vw,8rem);text-align:left}
   
-  .sill,.lead,.learn,.cols,.build{grid-template-columns:minmax(0,1fr)}
+  .sill,.lead,.two,.learn,.cols,.build{grid-template-columns:minmax(0,1fr)}
   .long{display:none}.short{display:inline}
   .front img{height:auto}
   .row{flex-wrap:wrap}

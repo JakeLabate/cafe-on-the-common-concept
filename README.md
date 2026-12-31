@@ -32,7 +32,6 @@ None of these belong to this project. They are shown with credit to make the ide
 | `cappuccino` | Traveler, name not shown | [Tripadvisor](https://www.tripadvisor.com/Restaurant_Review-g41880-d4158163-Reviews-Cafe_on_the_Common-Waltham_Massachusetts.html) | Undated | None stated. Permission needed. |
 | `tea` | Traveler, name not shown | [Tripadvisor](https://www.tripadvisor.com/Restaurant_Review-g41880-d4158163-Reviews-Cafe_on_the_Common-Waltham_Massachusetts.html) | Undated | None stated. Permission needed. |
 | `room` | Ric Wheeler | [Google](https://www.google.com/maps?cid=13822672471613822906) | Jul 2026 | None stated. Permission needed. |
-| `machine` | Ric Wheeler | [Google](https://www.google.com/maps?cid=13822672471613822906) | Jul 2026 | None stated. Permission needed. |
 | `boards` | Ric Wheeler | [Google](https://www.google.com/maps?cid=13822672471613822906) | Jul 2026 | None stated. Permission needed. |
 | `backroom` | Angel Trata | [Google](https://www.google.com/maps?cid=13822672471613822906) | Aug 2021 | None stated. Permission needed. |
 | `counter-2021` | Caroline | [The Overgrown Footpath](https://overgrownfootpath.wordpress.com/2021/07/04/thoughts-from-my-local-coffee-shop/) | Jul 2021 | None stated. Permission needed. |
