@@ -250,7 +250,7 @@ fieldset input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3p
   .cup{max-width:300px}
 }
 @media (max-width:560px){
-  .opt{display:none}
+  .band img{height:210px}
   .quotes{columns:1}
   .visit,.scores{grid-template-columns:minmax(0,1fr)}
   .bars{grid-row:auto}
